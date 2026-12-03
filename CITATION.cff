@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated research article."
+title: "Extended-field-of-view computational imaging"
+authors:
+  - family-names: Malik
+    given-names: Ritika
+  - family-names: Elangovan
+    given-names: Ravikrishnan
+  - family-names: Khare
+    given-names: Kedar
+type: software
+license: "NOASSERTION"
+repository-code: ""
+references:
+  - type: article
+    authors:
+      - family-names: Malik
+        given-names: Ritika
+      - family-names: Elangovan
+        given-names: Ravikrishnan
+      - family-names: Khare
+        given-names: Kedar
+    title: "Computational imaging with an extended field of view"
+    journal: "Journal of Optics"
+    volume: "23"
+    issue: "8"
+    pages: "085703"
+    year: 2021
+    doi: "10.1088/2040-8986/ac0ff6"
