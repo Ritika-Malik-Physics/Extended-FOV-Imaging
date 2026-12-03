@@ -15,14 +15,15 @@ For an object intensity distribution \(x\) and engineered PSF \(h\), the simulat
 where \(*\) denotes the centred Fourier-domain convolution used in the code, \(M\) is the central detector mask, and \(n\) represents Poisson noise. The reconstruction estimates a nonnegative image by fitting the measured detector data while applying total-variation (TV) regularisation. In compact form, the intended reconstruction objective is
 
 $$
-\underset{x \geq 0}{\operatorname{minimize}}
-\quad
-\frac{1}{2}\|M(x * h)-y\|_2^2
-+\gamma\,\operatorname{TV}(x).
+\hat{x} = \arg\min_{x \geq 0} C(x)
+= \arg\min_{x \geq 0}
+\left[
+\frac{1}{2}\left\|y-M(x*h)\right\|_2^2
++\lambda\|x\|_{\mathrm{TV}}
+\right]
 $$
 
-The implementation uses an accelerated iterative update, backtracking for the data-fidelity step, a positivity constraint, and a TV proximal operation. The code retains the update sequence and TV acceptance condition in the reorganised source.
-
+The minimization is performed alternatively using an accelerated gradient-based scheme. The TV regularisation is handled through a proximal operator (prox_tv), while the non-negativity constraint is enforced during reconstruction.
 ## Repository structure
 
 ```text
